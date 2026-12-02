@@ -22,6 +22,7 @@ About/ LoadFolders.xml Languages/English/Keyed/
 1.6/Assemblies/                 compiled DLL
 Source/                         VFEC_RimPactsIntegration.csproj (net472) and Source/Lectern (optional tab)
 PLAN.md                         design plan (French), levels 1 and 2
+New-Preview.ps1                 regenerates About/Preview.png (VFEC hero art + RimPacts preview)
 ```
 Build: `dotnet build -c Release` in `Source\` (output goes to `1.6\Assemblies\`).
 
