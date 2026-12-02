@@ -24,4 +24,16 @@
   <VFECRP_Tab_SenatorBribe>Pas encore gagné. Corruption possible : {0}</VFECRP_Tab_SenatorBribe>
   <VFECRP_Tab_SenatorTarget>Prochain sénateur visé par la cour</VFECRP_Tab_SenatorTarget>
   <VFECRP_Tab_Courted>Courtisé : {0} (faveur {1}). À {2} : la corruption rouvre · {3} : prix de la corruption d’un cran plus bas · {4} : gagne le sénateur suivant (jusqu’à quatre sénateurs).</VFECRP_Tab_Courted>
+  <VFECRP_Settings_Title>VFE Classical x RimPacts</VFECRP_Settings_Title>
+  <VFECRP_Settings_CourtRally>La cour peut rallier des sénateurs</VFECRP_Settings_CourtRally>
+  <VFECRP_Settings_CourtRallyTip>Quand un patron courtisé atteint le seuil de ralliement, le sénateur suivant est gagné (tant que 3 sénateurs au plus sont favorables ; le 5e reste une quête ou une corruption de VFE Classical).</VFECRP_Settings_CourtRallyTip>
+  <VFECRP_Settings_TierReopen>La corruption rouvre à la faveur : {0}</VFECRP_Settings_TierReopen>
+  <VFECRP_Settings_TierCheaper>Corruption moins chère à la faveur : {0}</VFECRP_Settings_TierCheaper>
+  <VFECRP_Settings_TierRally>Sénateur rallié à la faveur : {0}</VFECRP_Settings_TierRally>
+  <VFECRP_Settings_Spend>Faveur dépensée par ralliement : {0}</VFECRP_Settings_Spend>
+  <VFECRP_Settings_SpendTip>Faveur que le patron perd chaque fois que la cour rallie un sénateur. 0 = pas de délai.</VFECRP_Settings_SpendTip>
+  <VFECRP_Settings_Trust>Confiance initiale d’une république ralliée : {0}</VFECRP_Settings_Trust>
+  <VFECRP_Settings_TrustTip>La confiance RimPacts est portée à cette valeur une seule fois, au ralliement de la république. Elle n’est pas maintenue ensuite.</VFECRP_Settings_TrustTip>
+  <VFECRP_Settings_Reset>Rétablir les valeurs par défaut</VFECRP_Settings_Reset>
+  <VFECRP_Settings_Note>La limite de 4 sénateurs ralliés par la cour et le plancher de faveur de 60 des patrons qui vous soutiennent sont fixes. Les changements s’appliquent immédiatement.</VFECRP_Settings_Note>
 </LanguageData>

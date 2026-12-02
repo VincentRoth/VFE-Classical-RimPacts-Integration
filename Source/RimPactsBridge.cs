@@ -8,7 +8,7 @@ namespace VFEC_RimPactsIntegration
     public static class RimPactsBridge
     {
         // Trust given to a Republic when it is provisioned (raised once, never held fixed afterwards).
-        public const int RalliedTrust = 60;
+        public static int RalliedTrust => IntegrationSettingsMod.Settings?.ralliedTrust ?? 60;
 
         public const string TrustReasonKey = "VFECRP_TrustReason_Rallied";
         public const string LockedKey = "VFECRP_TreatyLocked";

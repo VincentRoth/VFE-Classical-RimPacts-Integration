@@ -19,11 +19,12 @@ namespace VFEC_RimPactsIntegration
     //                     permanent, stays a VFEC deed (quest or bribe).
     public static class CourtLink
     {
-        public const int TierBribeReopens = 40;
-        public const int TierBribeCheaper = 60;
-        public const int TierRally = 80;
+        public static int TierBribeReopens => IntegrationSettingsMod.Settings?.tierReopen ?? 40;
+        public static int TierBribeCheaper => IntegrationSettingsMod.Settings?.tierCheaper ?? 60;
+        public static int TierRally => IntegrationSettingsMod.Settings?.tierRally ?? 80;
+        public static int RallySpend => IntegrationSettingsMod.Settings?.rallySpend ?? 40;
+        public static bool CourtRallyEnabled => IntegrationSettingsMod.Settings?.courtRallyEnabled ?? true;
         public const int FloorFavor = 60;
-        public const int RallySpend = 40;
         public const int MaxCourtRallyFrom = 3; // the court rallies while at most 3 senators are favored
 
         // Patron p backs you once at least PatronThreshold[p] senators are favored.
@@ -126,7 +127,7 @@ namespace VFEC_RimPactsIntegration
                 }
             }
 
-            if (bestFavor >= TierRally && n <= MaxCourtRallyFrom)
+            if (CourtRallyEnabled && bestFavor >= TierRally && n <= MaxCourtRallyFrom)
             {
                 string name = target.Pawn.Name.ToStringFull;
                 if (VfecBridge.TryRally(faction, target))

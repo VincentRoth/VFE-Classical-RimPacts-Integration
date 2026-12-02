@@ -34,3 +34,6 @@ Each Republic has 5 senators and, in RimPacts, a court of 4 "patrons": chancello
 
 ## Lectern tab (optional)
 With the Republic Lectern mod active, a **Diplomacy** tab is added to the lectern window (read-only): for each Republic, its RimPacts pacts and trust, the 4 patrons of its court (favor bar, who backs you, who is being courted), the 5 senators (won or not, bribe possible, next senator for the court) and what the courted patron can do next. It lives in its own DLL (`Lectern/1.6/Assemblies/`, project `Source/Lectern`), loaded only when the Lectern mod is active, so this mod works without it.
+
+## Options
+Options > Mod settings > VFE Classical x RimPacts: the three favor thresholds (bribery reopens 40 / cheaper bribe 60 / senator won over 80, kept in order), a switch to turn court rallying off, the favor a patron spends per rally (default 40, 0 = no cooldown) and the starting trust of a rallied republic (default 60, raised once). The 4-senator limit of the court and the favor floor of 60 are fixed. Changes apply immediately, without a restart.
