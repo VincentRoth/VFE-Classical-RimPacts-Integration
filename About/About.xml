@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <packageId>dibolic.VFEClassical.RimPactsIntegration</packageId>
+  <name>VFE Classical - RimPacts Integration</name>
+  <author>Dibolic</author>
+  <description>Makes the Republics of Vanilla Factions Expanded - Classical real allies in RimPacts - Diplomacy Overhaul.
+
+When you win over all the senators of a Republic, VFE Classical makes it a permanent ally, but only as a forced display: RimPacts does not see it. With this mod, the Republic also gets an alliance, a non-aggression pact and a defense pact in RimPacts, with no expiry and impossible to break, and its trust is raised to 60 once (then RimPacts manages it as usual). Saves where a Republic is already rallied are caught up automatically.
+
+Requires Harmony, Vanilla Factions Expanded - Classical and RimPacts - Diplomacy Overhaul. Supports RimWorld 1.6.</description>
+  <supportedVersions>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>OskarPotocki.VFE.Classical</packageId>
+      <displayName>Vanilla Factions Expanded - Classical</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2787850474</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>wowgag.RimPacts</packageId>
+      <displayName>[WG] RimPacts - Diplomacy Overhaul</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3762723122</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>OskarPotocki.VFE.Classical</li>
+    <li>wowgag.RimPacts</li>
+  </loadAfter>
+</ModMetaData>
