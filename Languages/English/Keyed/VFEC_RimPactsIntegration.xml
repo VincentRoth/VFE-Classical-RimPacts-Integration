@@ -5,4 +5,23 @@
   <VFECRP_Msg_BribeReopened>Your standing at the court of {0} reopens the way: senator {1} is willing to hear offers again.</VFECRP_Msg_BribeReopened>
   <VFECRP_Msg_BribeCheaper>Your standing at the court of {0} lowers the price of bribing senators.</VFECRP_Msg_BribeCheaper>
   <VFECRP_Msg_CourtRally>Your standing at the court of {0} wins over senator {1}.</VFECRP_Msg_CourtRally>
+
+  <!-- Lectern tab -->
+  <VFECRP_Patron_0>Chancellor</VFECRP_Patron_0>
+  <VFECRP_Patron_1>Marshal</VFECRP_Patron_1>
+  <VFECRP_Patron_2>Trade minister</VFECRP_Patron_2>
+  <VFECRP_Patron_3>Leader</VFECRP_Patron_3>
+  <VFECRP_Tab_Rallied>Rallied: permanent ally</VFECRP_Tab_Rallied>
+  <VFECRP_Tab_NotListed>This Republic is not part of RimPacts diplomacy (hidden or blacklisted in its settings).</VFECRP_Tab_NotListed>
+  <VFECRP_Tab_Pacts>Alliance: {0} · Non-aggression: {1} · Defense: {2} · Trust: {3}</VFECRP_Tab_Pacts>
+  <VFECRP_Tab_Backs>Backs you</VFECRP_Tab_Backs>
+  <VFECRP_Tab_Needs>Needs {0} senator(s)</VFECRP_Tab_Needs>
+  <VFECRP_Tab_CourtedTag>Being courted</VFECRP_Tab_CourtedTag>
+  <VFECRP_Tab_NoCourtier>No courtier</VFECRP_Tab_NoCourtier>
+  <VFECRP_Tab_PatronTip>{0}: backs you once {1} senator(s) are won (favor raised to {2}). Raise favor with the RimPacts court actions (envoy, gift, bribe, marriage).</VFECRP_Tab_PatronTip>
+  <VFECRP_Tab_Senators>Senators:</VFECRP_Tab_Senators>
+  <VFECRP_Tab_SenatorFavored>Won over</VFECRP_Tab_SenatorFavored>
+  <VFECRP_Tab_SenatorBribe>Not won over. Bribe possible: {0}</VFECRP_Tab_SenatorBribe>
+  <VFECRP_Tab_SenatorTarget>Next senator for the court</VFECRP_Tab_SenatorTarget>
+  <VFECRP_Tab_Courted>Courted: {0} (favor {1}). At {2}: bribery reopens · {3}: bribe price one step lower · {4}: wins over the next senator (up to four senators).</VFECRP_Tab_Courted>
 </LanguageData>

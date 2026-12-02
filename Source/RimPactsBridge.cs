@@ -5,7 +5,7 @@ using Verse;
 namespace VFEC_RimPactsIntegration
 {
     // Every access to RimPacts types is here.
-    internal static class RimPactsBridge
+    public static class RimPactsBridge
     {
         // Trust given to a Republic when it is provisioned (raised once, never held fixed afterwards).
         public const int RalliedTrust = 60;
@@ -87,6 +87,18 @@ namespace VFEC_RimPactsIntegration
             record.trust = RalliedTrust;
             record.AddLog(RalliedTrust - before, TrustReasonKey);
         }
+
+        // --- Read-only helpers for the Lectern tab ----------------------------------------------------------
+
+        public static bool IsListed(Faction faction) => Comp != null && RptFactionUtility.IsDiplomacyListed(faction);
+
+        public static bool IsAlly(Faction faction) => Comp != null && Comp.IsDeclaredAlly(faction);
+
+        // 0 non-aggression, 1 defense
+        public static bool HasPact(Faction faction, int which) =>
+            Comp != null && Comp.HasTreaty(faction, which == 0 ? RptTreatyDefOf.Rpt_Treaty_NonAggression : RptTreatyDefOf.Rpt_Treaty_Defense);
+
+        public static int Trust(Faction faction) => Comp?.GetTrust(faction) ?? 0;
 
         // --- Court: the "patrons" of a Republic (0 chancellor, 1 marshal, 2 steward, 3 leader) ---------------
 

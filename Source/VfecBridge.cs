@@ -7,7 +7,7 @@ using VFEC.Senators;
 namespace VFEC_RimPactsIntegration
 {
     // Every access to VFE Classical types is here.
-    internal static class VfecBridge
+    public static class VfecBridge
     {
         // A Republic is "rallied" once all its senators are favored (WorldComponent_Senators.Permanent).
         public static bool IsRallied(Faction faction)

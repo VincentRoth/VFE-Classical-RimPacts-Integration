@@ -20,13 +20,13 @@ Objectif : quand une république de VFE Classical est ralliée (les 3 sénateurs
   - `FormAllianceByTreaty(f)` : signe l'alliance **et** une non-agression permanente, envoie la lettre, journal ;
   - `IsDeclaredAlly(f)`, `GetTreaty(f, def)`, `HasTreaty` ;
   - `OffsetTrust(f, delta, reasonKey)` (la clé est une clé Keyed à fournir) ;
-  - `GetRecord(f)` (confiance), `GetCourt(f)` → `CourtRecord` (`leaderFavor`, `members` : `CourtMember.role` 0 chancelier / 1 maréchal / 2 intendant, `favor`) ;
+  - `GetRecord(f)` (confiance), `GetCourt(f)` → `CourtRecord` (`leaderFavor`, `members` : `CourtMember.role` 0 chancelier / 1 maréchal / 2 ministre du commerce, `favor`) ;
   - `CanBreakAlliance(f)` (public, déjà verrouillé pour les unions).
 - Précédent à copier : `SignPuppetTreaties` signe NonAggression, Defense, Trade, Passage, Alliance avec `expireTick = -1` et `autoRenew = false`, puis verrouille leur rupture.
 - Traité Alliance (`Treaties.xml`) : confiance ≥ 60, goodwill ≥ 75, sans durée. Défense : alliée déclarée + non-agression requise, 30 jours, 800 argent.
 - Effets d'une alliance déclarée : appel aux armes (si elle est entraînée dans une guerre, réponse sous 24 h, **refuser brise l'alliance**), renforts quand vous attaquez, bloc de la guerre mondiale, aide régulière.
 - Garde-fous de RimPacts : `Patch_RptGoodwill` (Prefix sur `TryAffectGoodwillWith`) peut plafonner ou bloquer le +1000 de VFEC ; `WorldComponent_RimPacts.RelationOverride` le laisse passer. `RptFactionBlacklist` (réglages) exclut des factions de la diplomatie.
-- Cour : chaque faction a un chef + 3 courtisans (rôles 0, 1, 2) avec une faveur ; à faveur ≥ 60 : chancelier ×1,25 gain de confiance, maréchal ×1,15 renforts, intendant ±3 % prix, chef −10 sur les exigences de goodwill des traités.
+- Cour : chaque faction a un chef + 3 courtisans (rôles 0, 1, 2) avec une faveur ; à faveur ≥ 60 : chancelier ×1,25 gain de confiance, maréchal ×1,15 renforts, ministre du commerce ±3 % prix, chef −10 sur les exigences de goodwill des traités.
 - Union personnelle : `FormUnion(Faction, Pawn, float)` **privée**, déclenchée par une crise de succession après mariage ; une seule à la fois ; exclut Empire, factions orbitales, puppet state, pirates ; alliance et pactes non rompables, la faction rejoint vos guerres et votre bloc, jauge de stabilité (départ 50, rupture à 0).
 
 ### Lectern (`dibolic.VFEClassical.RepublicLectern`)
@@ -62,29 +62,29 @@ Conception :
 - Les chefs des républiques sont de type `VFEC_RepublicSenator` (`fixedLeaderKinds`) : à garder en tête pour le niveau 2 (chef ≠ les 3 sénateurs de la quête).
 - Réserve : la non-agression peut être refusée par une doctrine (`DoctrineSignBlock`, doctrine Médiateur notamment, à confirmer) ; le mod la signe alors directement par `SignTreaty`, qui ne vérifie rien.
 
-**Squelette et code niveau 1 écrits et compilés le 02/12/2026** (`dotnet build -c Release`, 0 avertissement, 0 erreur ; **non testé en jeu**) : `Source\RimPactsIntegrationMod.cs` (3 patchs Harmony posés un par un, avertissement sans plantage si l'ancrage manque), `RimPactsBridge.cs`, `VfecBridge.cs`, composant de rattrapage (tous les 2500 ticks, rien de sauvegardé), `About.xml`, `LoadFolders.xml` (1.6 seulement), Keyed anglais, README, `Deploy-Mod.ps1`. Manque : `Preview.png`, traduction française (le pack gère les Keyed), tests en jeu.
+**Squelette et code niveau 1 écrits et compilés le 02/12/2026** (`dotnet build -c Release`, 0 avertissement, 0 erreur ; **non testé en jeu**) : `Source\RimPactsIntegrationMod.cs` (3 patchs Harmony posés un par un, avertissement sans plantage si l'ancrage manque), `RimPactsBridge.cs`, `VfecBridge.cs`, composant de rattrapage (tous les 2500 ticks, rien de sauvegardé), `About.xml`, `LoadFolders.xml` (1.6 seulement), Keyed anglais, README, `Deploy-Mod.ps1`. Manque : `Preview.png`, (traduction française faite ensuite, voir l onglet plus bas), tests en jeu.
 Livrable : un mod minimal (≈ 1 classe de patchs + 1 pont + Keyed). Test en jeu par l'utilisateur : ralliement d'une république → traité d'alliance visible dans l'onglet Diplomatie, renforts, bloc mondial.
 
 ## 4. Niveau 2 : sénateurs ↔ cour de la république (deux sens)
 
-**But** : relier les 3 sénateurs de VFEC aux 3 courtisans de RimPacts (chancelier, maréchal, intendant). Décision du 02/12/2026 : **les deux sens**, c'est l'objectif d'intégration, sous réserve de contrainte technique (étudiée ci-dessous : aucune contrainte bloquante trouvée).
+**But** : relier les 3 sénateurs de VFEC aux 3 courtisans de RimPacts (chancelier, maréchal, ministre du commerce). Décision du 02/12/2026 : **les deux sens**, c'est l'objectif d'intégration, sous réserve de contrainte technique (étudiée ci-dessous : aucune contrainte bloquante trouvée).
 
 > **Correction du 02/12/2026** : chaque république a **5 sénateurs** (`numSenators` = 5 dans les trois `FactionDef`), pas 3. Le mapping « sénateur *i* ↔ rôle *i* » ci-dessous est **remplacé** par la conception « patrons dans l'ordre » (choix de l'utilisateur). Les sections suivantes sont gardées comme historique des constats ; la référence est ce bloc.
 
 ### Conception retenue : patrons dans l'ordre (codée et compilée le 02/12/2026, non testée en jeu)
-Quatre « patrons » par république : chancelier (rôle 0), maréchal (1), intendant (2) et chef (`leaderFavor`). Code : `Source\CourtLink.cs`.
+Quatre « patrons » par république : chancelier (rôle 0), maréchal (1), ministre du commerce (2) et chef (`leaderFavor`). Code : `Source\CourtLink.cs`.
 
-- **VFEC → RimPacts** : *n* = nombre de sénateurs gagnés. Un patron « vous soutient » (faveur remontée à ≥ 60, seuil des bonus de cour de RimPacts) quand *n* ≥ 1 (chancelier), ≥ 2 (maréchal), ≥ 3 (intendant), ≥ 5 (chef). Immédiat à chaque `GainFavorOf`, puis recalculé toutes les 2500 ticks. Un sénateur perdu avant le ralliement : le patron qui ne remplit plus son seuil est plafonné à 59 (sa faveur n'est pas effacée), seulement si la faveur avait été relevée par nous (état sauvegardé « plancher à nous »).
+- **VFEC → RimPacts** : *n* = nombre de sénateurs gagnés. Un patron « vous soutient » (faveur remontée à ≥ 60, seuil des bonus de cour de RimPacts) quand *n* ≥ 1 (chancelier), ≥ 2 (maréchal), ≥ 3 (ministre du commerce), ≥ 5 (chef). Immédiat à chaque `GainFavorOf`, puis recalculé toutes les 2500 ticks. Un sénateur perdu avant le ralliement : le patron qui ne remplit plus son seuil est plafonné à 59 (sa faveur n'est pas effacée), seulement si la faveur avait été relevée par nous (état sauvegardé « plancher à nous »).
 - **RimPacts → VFEC** : le patron *courtisé* est le meilleur parmi ceux qui ne vous soutiennent pas encore. Il agit sur le **premier sénateur non gagné** (par ordre VFEC, pion vivant). Paliers, chacun **une seule fois par sénateur** (état sauvegardé, remis à zéro si le sénateur est remplacé) : ≥ 40 → `CanBribe` remis à vrai ; ≥ 60 → `NumBribes` − 1 (global, plancher 0) ; ≥ 80 → ralliement par `GainFavorOf`, et le patron **dépense 40 de faveur** (pas de ralliement en chaîne).
 - **Le 5e sénateur reste une action VFEC** (quête ou corruption) : la voie de la cour s'arrête quand 4 sont gagnés, ce qui rend la république permanente par un geste voulu côté VFEC.
 - **Garde** : Prefix sur `GainFavorOf` qui ignore l'appel si le sénateur est déjà `Favored` (vaut aussi pour les quêtes encore en cours ; on ne clôt jamais une quête).
 - **Sécurités** : pas de ralliement sans carte d'origine du joueur ; un échec journalise `[VFEC RimPacts]` sans planter ; une faction sur la liste noire de RimPacts est ignorée.
-- Réserves à vérifier en jeu : (1) un courtisan « marié » (proche du joueur marié dans la faction) est à 100 de faveur chez RimPacts : il rallierait un sénateur à chaque passage tant que sa faveur remonte à ≥ 80 (la dépense de 40 le ramène à 60) ; (2) le seuil de 80 est une constante, pas encore un réglage ; (3) le scan de 2500 ticks fait attendre jusqu'à ~40 s après une action de cour ; (4) l'onglet « Diplomatie » du Pupitre n'est pas encore fait.
+- Réserves à vérifier en jeu : (1) un courtisan « marié » (proche du joueur marié dans la faction) est à 100 de faveur chez RimPacts : il rallierait un sénateur à chaque passage tant que sa faveur remonte à ≥ 80 (la dépense de 40 le ramène à 60) ; (2) le seuil de 80 est une constante, pas encore un réglage ; (3) le scan de 2500 ticks fait attendre jusqu'à ~40 s après une action de cour ; (4) l onglet « Diplomatie » du Pupitre est fait (voir ci-dessous).
 
-Correspondance : sénateur *i* ↔ rôle *i* du `CourtRecord` (0 chancelier, 1 maréchal, 2 intendant). À valider selon ce que représente chaque sénateur dans `senatorPerks[i]` / `senatorResearch[i]` avant de fixer l'ordre.
+Correspondance : sénateur *i* ↔ rôle *i* du `CourtRecord` (0 chancelier, 1 maréchal, 2 ministre du commerce). À valider selon ce que représente chaque sénateur dans `senatorPerks[i]` / `senatorResearch[i]` avant de fixer l'ordre.
 
 ### Sens VFEC → RimPacts (simple)
-- Postfix sur `GainFavorOf` : le sénateur *i* est conquis → faveur du courtisan *i* portée à ≥ 60 (seuil des bonus : chancelier ×1,25 confiance, maréchal ×1,15 renforts, intendant ±3 % prix). Ralliement complet → faveur du chef (`leaderFavor`) ≥ 60 aussi.
+- Postfix sur `GainFavorOf` : le sénateur *i* est conquis → faveur du courtisan *i* portée à ≥ 60 (seuil des bonus : chancelier ×1,25 confiance, maréchal ×1,15 renforts, ministre du commerce ±3 % prix). Ralliement complet → faveur du chef (`leaderFavor`) ≥ 60 aussi.
 - Sénateur perdu avant ralliement (`Notify_PawnDied`, ou « dead favored » du tick quotidien) → faveur du courtisan rabaissée.
 - Accès : `WorldComponent_RimPacts.Instance.GetCourt(faction)` (public), `CourtMember.favor` est un champ public.
 
@@ -171,3 +171,9 @@ Décision du 02/12/2026 : **niveau 3 abandonné** (3c). Étude conservée au cas
 - Dans RimPacts : aucune référence à VFEC (DLL, defs, patchs, docs). Sa FAQ annonce seulement une détection automatique de quelques gros mods et une compatibilité élargie « plus tard ».
 - Dans VFEC : aucune référence à RimPacts.
 - Recherche web (miroirs du Workshop, résultats limités, pas d'accès au Discord) : aucun patch ni mod de compatibilité VFE Classical × RimPacts. **Non concluant pour le Discord et les commentaires Workshop** : à vérifier à la main avant publication (commentaires de RimPacts 3762723122 et de VFE Classical 2787850474).
+
+### Onglet « Diplomatie » du Pupitre (fait le 02/12/2026, compilé, non testé en jeu)
+Projet séparé `Source\Lectern\` (DLL `Lectern\1.6\Assemblies\VFEC_RimPactsIntegration_Lectern.dll`, def `Lectern\1.6\Defs\PanelDefs\Panel_Diplomacy.xml`), chargé seulement si le Pupitre est actif (`LoadFolders.xml`, `IfModActive="dibolic.VFEClassical.RepublicLectern"`), pour que le mod fonctionne sans lui. Lecture seule, par république : traités et confiance RimPacts, 4 patrons (barre de faveur, « vous soutient » / « courtisé » / seuil manquant), 5 sénateurs (gagné, corruption possible, prochain sénateur de la cour), palier suivant du patron courtisé.
+- Le cœur (`VfecBridge`, `RimPactsBridge`, `CourtLink`) est devenu `public` pour que l'onglet s'appuie dessus ; `CourtLink.TryGetCourtedPatron` est partagé avec la logique.
+- La DLL du Pupitre est référencée depuis le build local (`LecternDll` dans le csproj, à régler si le chemin change).
+- Textes en anglais et en **français** dans le mod lui-même (`Languages/English` et `Languages/French`, fichier `Keyed/VFEC_RimPactsIntegration.xml`, 23 clés chacun ; décision du 02/12/2026 : le pack de traduction ne couvre que les mods externes). Termes alignés sur la traduction française de RimPacts (chancelier, maréchal, ministre du commerce, chef, corruption, émissaire). Le terme « corruption » pour le pot-de-vin des sénateurs de VFEC est à confirmer quand le Keyed de VFEC sera traduit dans le pack.

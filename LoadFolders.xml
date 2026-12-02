@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <loadFolders>
-  <!-- Languages live at the mod root; only the assemblies are per version. -->
+  <!-- Languages live at the mod root; only the assemblies are per version.
+       The Lectern tab (its own DLL and def) is loaded only when the Republic Lectern mod is active. -->
   <v1.6>
     <li>/</li>
     <li>1.6</li>
+    <li IfModActive="dibolic.VFEClassical.RepublicLectern">Lectern/1.6</li>
   </v1.6>
 </loadFolders>

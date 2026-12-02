@@ -17,7 +17,7 @@ namespace VFEC_RimPactsIntegration
     //                     (each once per senator), >=80 wins the senator over (the patron spends 40 favor).
     //                     The court can only bring the senators up to 4: the 5th one, which makes the Republic
     //                     permanent, stays a VFEC deed (quest or bribe).
-    internal static class CourtLink
+    public static class CourtLink
     {
         public const int TierBribeReopens = 40;
         public const int TierBribeCheaper = 60;
@@ -31,6 +31,28 @@ namespace VFEC_RimPactsIntegration
 
         private static GameComponent_RimPactsIntegration State =>
             Current.Game?.GetComponent<GameComponent_RimPactsIntegration>();
+
+        public static int PatronCount => PatronThreshold.Length;
+
+        // Number of favored senators from which the patron backs you.
+        public static int Threshold(int patron) => PatronThreshold[patron];
+
+        // The patron being courted: the best one among those that do not back you yet (n = favored senators).
+        public static bool TryGetCourtedPatron(Faction faction, int n, out int patron, out int favor)
+        {
+            patron = -1;
+            favor = -1;
+            for (int p = 0; p < PatronThreshold.Length; p++)
+            {
+                if (n >= PatronThreshold[p]) continue;
+                if (RimPactsBridge.TryGetPatronFavor(faction, p, out int f) && f > favor)
+                {
+                    favor = f;
+                    patron = p;
+                }
+            }
+            return patron >= 0;
+        }
 
         // --- VFEC -> RimPacts ------------------------------------------------------------------------------
 
@@ -78,17 +100,7 @@ namespace VFEC_RimPactsIntegration
             int n = infos.Count(i => i.Favored);
 
             // The patron being courted: the best one among those that do not back you yet.
-            int bestPatron = -1, bestFavor = -1;
-            for (int patron = 0; patron < PatronThreshold.Length; patron++)
-            {
-                if (n >= PatronThreshold[patron]) continue;
-                if (RimPactsBridge.TryGetPatronFavor(faction, patron, out int favor) && favor > bestFavor)
-                {
-                    bestFavor = favor;
-                    bestPatron = patron;
-                }
-            }
-            if (bestPatron < 0) return;
+            if (!TryGetCourtedPatron(faction, n, out int bestPatron, out int bestFavor)) return;
 
             var tier = state.TierFor(faction, targetIndex, target.Pawn.thingIDNumber);
 

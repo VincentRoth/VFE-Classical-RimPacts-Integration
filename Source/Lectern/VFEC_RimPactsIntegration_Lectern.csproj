@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>VFEC_RimPactsIntegration_Lectern</AssemblyName>
+    <RootNamespace>VFEC_RimPactsIntegration.LecternTab</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>10</LangVersion>
+    <OutputPath>..\..\Lectern\1.6\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+
+  <!-- Adjust these paths for your machine -->
+  <PropertyGroup>
+    <RimWorldPath Condition="'$(RimWorldPath)'==''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
+    <RimWorldModPath Condition="'$(RimWorldModPath)'==''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100</RimWorldModPath>
+    <!-- The Republic Lectern mod (local build) -->
+    <LecternDll Condition="'$(LecternDll)'==''">D:\Jeux\Rimworld\VFEClassical_RepublicLectern\1.6\Assemblies\VFEC_RepublicLectern.dll</LecternDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldPath)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(RimWorldPath)\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(RimWorldPath)\RimWorldWin64_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(RimWorldPath)\RimWorldWin64_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VEF"><HintPath>$(RimWorldModPath)\2023507013\1.6\Assemblies\VEF.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VFEC"><HintPath>$(RimWorldModPath)\2787850474\1.6\Assemblies\VFEC.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RimPacts"><HintPath>$(RimWorldModPath)\3762723122\1.6\Assemblies\RimPacts.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VFEC_RepublicLectern"><HintPath>$(LecternDll)</HintPath><Private>false</Private></Reference>
+    <!-- The core of this mod (bridges, court link) -->
+    <Reference Include="VFEC_RimPactsIntegration"><HintPath>..\..\1.6\Assemblies\VFEC_RimPactsIntegration.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

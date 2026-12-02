@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <VFECRP_TreatyLocked>Ce pacte est scellé : la république est alliée de façon permanente grâce à ses sénateurs.</VFECRP_TreatyLocked>
+  <VFECRP_TrustReason_Rallied>République ralliée par ses sénateurs</VFECRP_TrustReason_Rallied>
+  <VFECRP_Msg_BribeReopened>Votre influence à la cour de {0} rouvre la voie : le sénateur {1} est de nouveau prêt à entendre des offres.</VFECRP_Msg_BribeReopened>
+  <VFECRP_Msg_BribeCheaper>Votre influence à la cour de {0} fait baisser le prix de la corruption des sénateurs.</VFECRP_Msg_BribeCheaper>
+  <VFECRP_Msg_CourtRally>Votre influence à la cour de {0} gagne à votre cause le sénateur {1}.</VFECRP_Msg_CourtRally>
+
+  <!-- Onglet du Pupitre -->
+  <VFECRP_Patron_0>Chancelier</VFECRP_Patron_0>
+  <VFECRP_Patron_1>Maréchal</VFECRP_Patron_1>
+  <VFECRP_Patron_2>Ministre du commerce</VFECRP_Patron_2>
+  <VFECRP_Patron_3>Chef</VFECRP_Patron_3>
+  <VFECRP_Tab_Rallied>Ralliée : alliée permanente</VFECRP_Tab_Rallied>
+  <VFECRP_Tab_NotListed>Cette république ne fait pas partie de la diplomatie de RimPacts (masquée ou sur liste noire dans ses réglages).</VFECRP_Tab_NotListed>
+  <VFECRP_Tab_Pacts>Alliance : {0} · Non-agression : {1} · Défense : {2} · Confiance : {3}</VFECRP_Tab_Pacts>
+  <VFECRP_Tab_Backs>Vous soutient</VFECRP_Tab_Backs>
+  <VFECRP_Tab_Needs>Requiert {0} sénateur(s)</VFECRP_Tab_Needs>
+  <VFECRP_Tab_CourtedTag>Courtisé</VFECRP_Tab_CourtedTag>
+  <VFECRP_Tab_NoCourtier>Aucun courtisan</VFECRP_Tab_NoCourtier>
+  <VFECRP_Tab_PatronTip>{0} : vous soutient dès que {1} sénateur(s) sont gagnés (faveur portée à {2}). Augmentez sa faveur avec les actions de cour de RimPacts (émissaire, cadeau, corruption, mariage).</VFECRP_Tab_PatronTip>
+  <VFECRP_Tab_Senators>Sénateurs :</VFECRP_Tab_Senators>
+  <VFECRP_Tab_SenatorFavored>Gagné à votre cause</VFECRP_Tab_SenatorFavored>
+  <VFECRP_Tab_SenatorBribe>Pas encore gagné. Corruption possible : {0}</VFECRP_Tab_SenatorBribe>
+  <VFECRP_Tab_SenatorTarget>Prochain sénateur visé par la cour</VFECRP_Tab_SenatorTarget>
+  <VFECRP_Tab_Courted>Courtisé : {0} (faveur {1}). À {2} : la corruption rouvre · {3} : prix de la corruption d’un cran plus bas · {4} : gagne le sénateur suivant (jusqu’à quatre sénateurs).</VFECRP_Tab_Courted>
+</LanguageData>
