@@ -24,3 +24,9 @@ Source/                         VFEC_RimPactsIntegration.csproj (net472), 3 file
 PLAN.md                         design plan (French), levels 1 and 2
 ```
 Build: `dotnet build -c Release` in `Source\` (output goes to `1.6\Assemblies\`).
+
+## Level 2: senators and the court (both ways)
+Each Republic has 5 senators and, in RimPacts, a court of 4 "patrons": chancellor, marshal, steward and leader.
+- **VFE Classical → RimPacts**: the more senators you win, the more patrons back you (favor raised to 60, the threshold of RimPacts' court bonuses): 1 senator = chancellor, 2 = marshal, 3 = steward, 5 = leader. A lost senator (before the Republic is rallied) takes the backing away again, without erasing the favor.
+- **RimPacts → VFE Classical**: the patron you are courting (the best among those that do not back you yet) acts on the first senator you have not won. At favor 40, bribing that senator is possible again if a refusal had closed it; at 60, the bribe count goes down by one (price one step lower), once per senator; at 80, the senator is won over and the patron spends 40 favor. The court can bring you up to 4 senators; the 5th, which makes the Republic permanent, stays a VFE Classical deed (quest or bribe).
+- A duplicate favor for a senator already won (for example a quest still running) is skipped; the quest keeps its other rewards and is never closed.

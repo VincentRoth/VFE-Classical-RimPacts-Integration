@@ -88,6 +88,34 @@ namespace VFEC_RimPactsIntegration
             record.AddLog(RalliedTrust - before, TrustReasonKey);
         }
 
+        // --- Court: the "patrons" of a Republic (0 chancellor, 1 marshal, 2 steward, 3 leader) ---------------
+
+        public static bool TryGetPatronFavor(Faction faction, int patron, out int favor)
+        {
+            favor = 0;
+            var comp = Comp;
+            if (comp == null || faction == null || !RptFactionUtility.IsDiplomacyListed(faction)) return false;
+            CourtRecord court = comp.GetCourt(faction);
+            if (court == null) return false;
+            if (patron == 3) { favor = court.leaderFavor; return true; }
+            CourtMember member = court.members?.Find(m => m != null && m.role == patron);
+            if (member == null) return false;
+            favor = member.favor;
+            return true;
+        }
+
+        public static void SetPatronFavor(Faction faction, int patron, int favor)
+        {
+            var comp = Comp;
+            if (comp == null || faction == null) return;
+            CourtRecord court = comp.GetCourt(faction);
+            if (court == null) return;
+            favor = favor < 0 ? 0 : (favor > 100 ? 100 : favor);
+            if (patron == 3) { court.leaderFavor = favor; return; }
+            CourtMember member = court.members?.Find(m => m != null && m.role == patron);
+            if (member != null) member.favor = favor;
+        }
+
         public static AcceptanceReport LockedReport() =>
             new AcceptanceReport(LockedReason());
 

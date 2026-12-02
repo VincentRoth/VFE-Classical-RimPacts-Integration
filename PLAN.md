@@ -69,6 +69,18 @@ Livrable : un mod minimal (≈ 1 classe de patchs + 1 pont + Keyed). Test en jeu
 
 **But** : relier les 3 sénateurs de VFEC aux 3 courtisans de RimPacts (chancelier, maréchal, intendant). Décision du 02/12/2026 : **les deux sens**, c'est l'objectif d'intégration, sous réserve de contrainte technique (étudiée ci-dessous : aucune contrainte bloquante trouvée).
 
+> **Correction du 02/12/2026** : chaque république a **5 sénateurs** (`numSenators` = 5 dans les trois `FactionDef`), pas 3. Le mapping « sénateur *i* ↔ rôle *i* » ci-dessous est **remplacé** par la conception « patrons dans l'ordre » (choix de l'utilisateur). Les sections suivantes sont gardées comme historique des constats ; la référence est ce bloc.
+
+### Conception retenue : patrons dans l'ordre (codée et compilée le 02/12/2026, non testée en jeu)
+Quatre « patrons » par république : chancelier (rôle 0), maréchal (1), intendant (2) et chef (`leaderFavor`). Code : `Source\CourtLink.cs`.
+
+- **VFEC → RimPacts** : *n* = nombre de sénateurs gagnés. Un patron « vous soutient » (faveur remontée à ≥ 60, seuil des bonus de cour de RimPacts) quand *n* ≥ 1 (chancelier), ≥ 2 (maréchal), ≥ 3 (intendant), ≥ 5 (chef). Immédiat à chaque `GainFavorOf`, puis recalculé toutes les 2500 ticks. Un sénateur perdu avant le ralliement : le patron qui ne remplit plus son seuil est plafonné à 59 (sa faveur n'est pas effacée), seulement si la faveur avait été relevée par nous (état sauvegardé « plancher à nous »).
+- **RimPacts → VFEC** : le patron *courtisé* est le meilleur parmi ceux qui ne vous soutiennent pas encore. Il agit sur le **premier sénateur non gagné** (par ordre VFEC, pion vivant). Paliers, chacun **une seule fois par sénateur** (état sauvegardé, remis à zéro si le sénateur est remplacé) : ≥ 40 → `CanBribe` remis à vrai ; ≥ 60 → `NumBribes` − 1 (global, plancher 0) ; ≥ 80 → ralliement par `GainFavorOf`, et le patron **dépense 40 de faveur** (pas de ralliement en chaîne).
+- **Le 5e sénateur reste une action VFEC** (quête ou corruption) : la voie de la cour s'arrête quand 4 sont gagnés, ce qui rend la république permanente par un geste voulu côté VFEC.
+- **Garde** : Prefix sur `GainFavorOf` qui ignore l'appel si le sénateur est déjà `Favored` (vaut aussi pour les quêtes encore en cours ; on ne clôt jamais une quête).
+- **Sécurités** : pas de ralliement sans carte d'origine du joueur ; un échec journalise `[VFEC RimPacts]` sans planter ; une faction sur la liste noire de RimPacts est ignorée.
+- Réserves à vérifier en jeu : (1) un courtisan « marié » (proche du joueur marié dans la faction) est à 100 de faveur chez RimPacts : il rallierait un sénateur à chaque passage tant que sa faveur remonte à ≥ 80 (la dépense de 40 le ramène à 60) ; (2) le seuil de 80 est une constante, pas encore un réglage ; (3) le scan de 2500 ticks fait attendre jusqu'à ~40 s après une action de cour ; (4) l'onglet « Diplomatie » du Pupitre n'est pas encore fait.
+
 Correspondance : sénateur *i* ↔ rôle *i* du `CourtRecord` (0 chancelier, 1 maréchal, 2 intendant). À valider selon ce que représente chaque sénateur dans `senatorPerks[i]` / `senatorResearch[i]` avant de fixer l'ordre.
 
 ### Sens VFEC → RimPacts (simple)
@@ -144,7 +156,7 @@ Décision du 02/12/2026 : **niveau 3 abandonné** (3c). Étude conservée au cas
 2. ~~Traités automatiques~~ : tranché le 02/12/2026, alliance + non-agression + défense.
 3. ~~Confiance~~ : tranché le 02/12/2026, relevée à 60 une fois au ralliement, puis libre.
 4. ~~Niveau 2, sens~~ : tranché le 02/12/2026, **les deux sens** (aucune contrainte bloquante trouvée).
-5. ~~Niveau 2, sens RimPacts → VFEC~~ : tranché le 02/12/2026, **paliers** de faveur (CanBribe, puis -1 au compteur de corruptions, puis déclenchement à 80), `ReQuest` intacte, garde contre le double appel de `GainFavorOf` (voir §4). Paliers fixés à 40, 60 et 80. Quête en cours jamais clôturée.
+5. ~~Niveau 2, mapping 5 sénateurs/4 patrons~~ : tranché le 02/12/2026, **patrons dans l ordre** (voir §4). ~~Sens RimPacts → VFEC~~ : tranché le 02/12/2026, **paliers** de faveur (CanBribe, puis -1 au compteur de corruptions, puis déclenchement à 80), `ReQuest` intacte, garde contre le double appel de `GainFavorOf` (voir §4). Paliers fixés à 40, 60 et 80. Quête en cours jamais clôturée.
 6. ~~Niveau 3~~ : tranché le 02/12/2026, **abandonné** (jugé trop risqué). Le projet s arrête au niveau 2.
 
 ## 8. Limites connues

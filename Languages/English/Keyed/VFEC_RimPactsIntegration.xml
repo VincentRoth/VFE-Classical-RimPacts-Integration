@@ -2,4 +2,7 @@
 <LanguageData>
   <VFECRP_TreatyLocked>This pact is sealed: the Republic is permanently allied through its senators.</VFECRP_TreatyLocked>
   <VFECRP_TrustReason_Rallied>Republic rallied by its senators</VFECRP_TrustReason_Rallied>
+  <VFECRP_Msg_BribeReopened>Your standing at the court of {0} reopens the way: senator {1} is willing to hear offers again.</VFECRP_Msg_BribeReopened>
+  <VFECRP_Msg_BribeCheaper>Your standing at the court of {0} lowers the price of bribing senators.</VFECRP_Msg_BribeCheaper>
+  <VFECRP_Msg_CourtRally>Your standing at the court of {0} wins over senator {1}.</VFECRP_Msg_CourtRally>
 </LanguageData>

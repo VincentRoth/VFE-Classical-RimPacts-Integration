@@ -7,6 +7,8 @@
 
 When you win over all the senators of a Republic, VFE Classical makes it a permanent ally, but only as a forced display: RimPacts does not see it. With this mod, the Republic also gets an alliance, a non-aggression pact and a defense pact in RimPacts, with no expiry and impossible to break, and its trust is raised to 60 once (then RimPacts manages it as usual). Saves where a Republic is already rallied are caught up automatically.
 
+The senators and the Republic's court are linked both ways: winning senators makes the court back you, and courting the patrons (favor 40, 60, 80) reopens bribery, lowers its price one step, then wins a senator over (up to four, the fifth stays a VFE Classical deed).
+
 Requires Harmony, Vanilla Factions Expanded - Classical and RimPacts - Diplomacy Overhaul. Supports RimWorld 1.6.</description>
   <supportedVersions>
     <li>1.6</li>
