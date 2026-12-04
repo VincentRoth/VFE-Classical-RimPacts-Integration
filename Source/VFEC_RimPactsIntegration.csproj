@@ -12,8 +12,9 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <!-- RimPacts is built for net48; reading it from a net472 project is fine (compile-time only) -->
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
-    <!-- The Lectern tab is its own project (Source\Lectern), loaded only when the Lectern mod is active -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);Lectern\**</DefaultItemExcludes>
+    <!-- The Lectern tab is its own project (Source\Lectern), loaded only when the Lectern mod is active;
+         the 1.7 project lives in Source\1.7 and has its own obj -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Lectern\**;1.7\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <!-- Adjust these paths for your machine -->

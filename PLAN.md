@@ -39,7 +39,7 @@ Un seul mod, `dibolic.VFEClassical.RimPactsIntegration`, avec trois modules acti
 - le Lectern est **facultatif** (onglet du niveau 2 en `LoadFolders` `IfModActive`) ;
 - tous les accès à VFEC et RimPacts passent par **un seul fichier pont** (`VfecBridge.cs`, `RimPactsBridge.cs`), comme pour le Lectern, pour la future adaptation 1.7 ;
 - patch minimal, aucun Def vanilla modifié, et `Log.Warning("[VFEClassical_RimPacts] ...")` sans planter si un ancrage manque (règles de `CLAUDE.md`) ;
-- 1.6 uniquement pour l'instant (RimPacts annonce 1.7, mais VFEC n'a pas de version 1.7).
+- 1.6 et 1.7 (04/12/2026 : RimPacts a un dossier 1.7 ; VFEC charge sa DLL 1.6 en 1.7 via son `LoadFolders.xml`).
 
 ## 3. Niveau 1 : une vraie alliance (socle)
 

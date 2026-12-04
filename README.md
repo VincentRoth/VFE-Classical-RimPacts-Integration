@@ -13,18 +13,22 @@ When you win over all the senators of a Republic, VFE Classical forces its goodw
 - If a patch anchor is not found (game or mod update), it logs `[VFEC RimPacts]` and leaves the game untouched.
 
 ## Requirements
-- RimWorld 1.6
+- RimWorld 1.6 or 1.7
 - Harmony, Vanilla Factions Expanded - Classical, RimPacts - Diplomacy Overhaul
 
 ## Layout
 ```
 About/ LoadFolders.xml Languages/English/Keyed/
-1.6/Assemblies/                 compiled DLL
-Source/                         VFEC_RimPactsIntegration.csproj (net472) and Source/Lectern (optional tab)
+1.6/Assemblies/ 1.7/Assemblies/ compiled DLL per game version
+Lectern/1.6/ Lectern/1.7/       optional Lectern tab (DLL and its PanelDef) per game version
+Source/                         VFEC_RimPactsIntegration.csproj (net472, 1.6) and Source/Lectern (optional tab)
+Source/1.7/ Source/Lectern/1.7/ the same sources built for 1.7 (net10.0)
 PLAN.md                         design plan (French), levels 1 and 2
 New-Preview.ps1                 regenerates About/Preview.png (VFEC hero art + RimPacts preview)
 ```
-Build: `dotnet build -c Release` in `Source\` (output goes to `1.6\Assemblies\`).
+Build the core first, then the tab (it references the core DLL). The tab also needs the Republic Lectern DLL of the same version (sibling folder `VFEClassical_RepublicLectern`).
+- 1.7: `dotnet build -c Release Source\1.7`, then `dotnet build -c Release Source\Lectern\1.7`.
+- 1.6: `dotnet build -c Release Source`, then `dotnet build -c Release Source\Lectern` (needs the 1.6 game assemblies in `RimWorldWin64_Data\Managed`, gone since the game moved to 1.7).
 
 ## Level 2: senators and the court (both ways)
 Each Republic has 5 senators and, in RimPacts, a court of 4 "patrons": chancellor, marshal, trade minister and leader.
@@ -33,7 +37,7 @@ Each Republic has 5 senators and, in RimPacts, a court of 4 "patrons": chancello
 - A duplicate favor for a senator already won (for example a quest still running) is skipped; the quest keeps its other rewards and is never closed.
 
 ## Lectern tab (optional)
-With the Republic Lectern mod active, a **Diplomacy** tab is added to the lectern window (read-only): for each Republic, its RimPacts pacts and trust, the 4 patrons of its court (favor bar, who backs you, who is being courted), the 5 senators (won or not, bribe possible, next senator for the court) and what the courted patron can do next. It lives in its own DLL (`Lectern/1.6/Assemblies/`, project `Source/Lectern`), loaded only when the Lectern mod is active, so this mod works without it.
+With the Republic Lectern mod active, a **Diplomacy** tab is added to the lectern window (read-only): for each Republic, its RimPacts pacts and trust, the 4 patrons of its court (favor bar, who backs you, who is being courted), the 5 senators (won or not, bribe possible, next senator for the court) and what the courted patron can do next. It lives in its own DLL (`Lectern/<version>/Assemblies/`, project `Source/Lectern`), loaded only when the Lectern mod is active, so this mod works without it.
 
 ## Options
 Options > Mod settings > VFE Classical x RimPacts: the three favor thresholds (bribery reopens 40 / cheaper bribe 60 / senator won over 80, kept in order), a switch to turn court rallying off, the favor a patron spends per rally (default 40, 0 = no cooldown) and the starting trust of a rallied republic (default 60, raised once). The 4-senator limit of the court and the favor floor of 60 are fixed. Changes apply immediately, without a restart.

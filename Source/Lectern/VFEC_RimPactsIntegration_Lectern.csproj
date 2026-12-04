@@ -10,6 +10,8 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+    <!-- The 1.7 project lives in Source\Lectern\1.7 and has its own obj -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);1.7\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <!-- Adjust these paths for your machine -->

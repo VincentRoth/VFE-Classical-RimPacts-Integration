@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- RimWorld 1.7: same sources as the 1.6 Lectern tab project, net10.0 target. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>VFEC_RimPactsIntegration_Lectern</AssemblyName>
+    <RootNamespace>VFEC_RimPactsIntegration.LecternTab</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>..\..\..\Lectern\1.7\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\**\*.cs" Exclude="..\1.7\**;..\obj\**;..\bin\**" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RimWorldPath Condition="'$(RimWorldPath)'==''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
+    <RimWorldModPath Condition="'$(RimWorldModPath)'==''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100</RimWorldModPath>
+    <!-- The Republic Lectern mod (sibling folder, built first) -->
+    <LecternModPath Condition="'$(LecternModPath)'==''">$(MSBuildThisFileDirectory)..\..\..\..\VFEClassical_RepublicLectern</LecternModPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldPath)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(RimWorldPath)\UnityStubs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Waylith.UnityCompat"><HintPath>$(RimWorldPath)\Waylith.UnityCompat.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VEF"><HintPath>$(RimWorldModPath)\2023507013\1.7\Assemblies\VEF.dll</HintPath><Private>false</Private></Reference>
+    <!-- VFE Classical has no 1.7 folder: its LoadFolders.xml loads the 1.6 assembly on v1.7 -->
+    <Reference Include="VFEC"><HintPath>$(RimWorldModPath)\2787850474\1.6\Assemblies\VFEC.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="RimPacts"><HintPath>$(RimWorldModPath)\3762723122\1.7\Assemblies\RimPacts.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="VFEC_RepublicLectern"><HintPath>$(LecternModPath)\1.7\Assemblies\VFEC_RepublicLectern.dll</HintPath><Private>false</Private></Reference>
+    <!-- The core of this mod (bridges, court link): build Source\1.7 first -->
+    <Reference Include="VFEC_RimPactsIntegration"><HintPath>..\..\..\1.7\Assemblies\VFEC_RimPactsIntegration.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+</Project>

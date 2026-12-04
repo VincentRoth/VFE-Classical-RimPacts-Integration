@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Loaded only when the Republic Lectern mod is active (see LoadFolders.xml). -->
+  <VFEC_RepublicLectern.LecternPanelDef>
+    <defName>VFECRP_Diplomacy</defName>
+    <label>Diplomacy</label>
+    <description>RimPacts pacts, trust and court of the Republics, and the state of their senators.</description>
+    <order>10</order>
+    <workerClass>VFEC_RimPactsIntegration.LecternTab.Panel_Diplomacy</workerClass>
+  </VFEC_RepublicLectern.LecternPanelDef>
+
+</Defs>
